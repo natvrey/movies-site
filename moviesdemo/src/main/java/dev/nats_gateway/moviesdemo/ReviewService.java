@@ -9,22 +9,27 @@ import org.springframework.stereotype.Service;
 import static org.apache.logging.log4j.util.Lazy.value;
 import static org.springframework.data.mongodb.core.aggregation.SelectionOperators.First.first;
 
+import java.time.LocalDateTime;
+import java.util.List;
+import java.util.Optional;
+
 @Service
 public class ReviewService {
     @Autowired
-    private ReviewRepository reviewRepository;
+    private ReviewRepository repository;
 
     @Autowired
     private MongoTemplate mongoTemplate;
 
     public Review createReview(String reviewBody, String imdbId) {
-        Review review = reviewRepository.insert(new Review(reviewBody));
+        Review review = repository.insert(new Review(reviewBody, LocalDateTime.now(), LocalDateTime.now()));
 
         mongoTemplate.update(Movie.class)
                 .matching(Criteria.where("imdbId").is(imdbId))
-                .apply(new Update().push("reviewIds").value(review))
+                .apply(new Update().push("reviewIds").value(review.getId()))
                 .first();
-
         return review;
     }
+
+    public List<Review> findAllReviews() {return repository.findAll();}
 }

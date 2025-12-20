@@ -1,6 +1,5 @@
 package dev.nats_gateway.moviesdemo;
 
-import org.bson.types.ObjectId;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,13 +10,12 @@ import java.util.Optional;
 public class MovieService {
 
     @Autowired
-    private MovieRepository movieRepository;
+    private MovieRepository repository;
 
-    public List<Movie> allMovies(){
-        return movieRepository.findAll();
+    public List<Movie> findAllMovies() {
+        return repository.findAll();
     }
-
-    public Optional<Movie> singleMovie(String imdbId) {
-        return movieRepository.findMovieByImdbId(imdbId);
+    public Optional<Movie> findMovieByImdbId(String imdbId) {
+        return repository.findMovieByImdbId(imdbId);
     }
 }
